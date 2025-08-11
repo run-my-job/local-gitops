@@ -1,17 +1,13 @@
 name: yamllinter
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+on: push
 jobs:
   yaml-linter:
     name: Yaml Linter
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: yaml-lint
-      uses: ibiqlik/action-yamllint@v3
-      with:
-        config_file: .yamllint
-    - run: echo ${{ steps.yaml-lint.outputs.logfile }}
+      - uses: actions/checkout@v4
+      - name: yaml-lint
+        uses: ibiqlik/action-yamllint@v3
+        with:
+          config_file: .yamllint
+      - run: echo ${{ steps.yaml-lint.outputs.logfile }}
